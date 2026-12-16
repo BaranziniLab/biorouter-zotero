@@ -45,7 +45,7 @@ jobs:
               and package["source"] == {"editable": "."}
               for package in lock
           )
-          expected = {"LICENSE", "NOTICE", "README.md", "manifest.json", "pyproject.toml", "uv.lock"}
+          expected = {"LICENSE", "NOTICE", "README.md", "icon.svg", "manifest.json", "pyproject.toml", "uv.lock"}
           expected.update(subprocess.check_output(["git", "ls-files", "--", "src", "skills"], text=True).splitlines())
           with ZipFile(Path("extensions") / f"{name}.brxt") as archive:
               names = archive.namelist()
