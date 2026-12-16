@@ -284,6 +284,8 @@ def check(root: Path, previous: Optional[Path] = None, *, count_tools: bool = Tr
             raise Refused(f"the server does not list the kit tools {missing_kit_tools}.")
 
     files = [root / f for f in REQUIRED_FILES]
+    if (root / "icon.svg").is_file():
+        files.append(root / "icon.svg")
     files += [*python_files, adapter, vendored_record, *skill_files]
     return manifest, files
 
